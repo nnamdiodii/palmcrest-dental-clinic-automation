@@ -43,6 +43,10 @@ The feedback-request and alert scenarios are intentionally independent: patients
 
 ### Workflow 1 — Appointment Reminder
 
+![Make.com appointment reminder scenario: Search Rows, filter eligible bookings, send Gmail reminder, and update the booking row](screenshots/appointment-reminder.png)
+
+*Appointment reminder scenario — active daily at 08:00.*
+
 - Google Sheets **Search Rows** retrieves booking records.
 - The filter implements two OR branches for Booked and Confirmed, each repeating the date, non-empty email and blank reminder flag checks.
 - Gmail sends a personalized reminder with the appointment date, time, treatment and dentist.
@@ -51,6 +55,10 @@ The feedback-request and alert scenarios are intentionally independent: patients
 Date expression: `formatDate(addDays(now; 1); "YYYY-MM-DD"; "Europe/Berlin")`.
 
 ### Workflow 2 — Patient Feedback Request
+
+![Make.com patient feedback request scenario: Search Rows, filter completed visits, send Gmail feedback request, and update the booking row](screenshots/patient-feedback-request.png)
+
+*Patient feedback request scenario — active daily at 08:00.*
 
 - Search Rows retrieves bookings.
 - The AND filter checks yesterday's appointment date, Completed status, an empty feedback flag and a non-empty email.
@@ -62,6 +70,10 @@ Date expression: `formatDate(addDays(now; -1); "YYYY-MM-DD"; "Europe/Berlin")`.
 The flag tracks the request email, not whether feedback has been submitted.
 
 ### Workflow 3 — Negative Feedback Alert
+
+![Make.com negative feedback alert scenario: Watch New Rows, filter ratings below 3, and send a Gmail alert to management](screenshots/negative-feedback-alert.png)
+
+*Negative feedback alert scenario — active every 15 minutes.*
 
 - Google Forms collects Booking ID, a required 1–5 experience rating and optional comments.
 - Watch New Rows polls the linked feedback worksheet.
@@ -95,9 +107,13 @@ Read the [technical project report](docs/Palmcrest_Dental_Clinic_Automation_Proj
 │   └── negative-feedback-alert.blueprint.json
 ├── docs/
 │   └── Palmcrest_Dental_Clinic_Automation_Project_Report.pdf
-└── examples/
-    ├── bookings-template.csv
-    └── feedback-schema.csv
+├── examples/
+│   ├── bookings-template.csv
+│   └── feedback-schema.csv
+└── screenshots/
+    ├── appointment-reminder.png
+    ├── patient-feedback-request.png
+    └── negative-feedback-alert.png
 ```
 
 ## Reproduce the workflows
