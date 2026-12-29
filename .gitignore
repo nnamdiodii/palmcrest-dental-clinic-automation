@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.local.json
+*.private.json
+.DS_Store
+Thumbs.db
