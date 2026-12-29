@@ -1,0 +1,6 @@
+booking_id,patient_name,email,phone,treatment,dentist,appointment_date,appointment_time,status,reminder_sent,feedback_sent
+PDC-DEMO-001,Sample Patient One,patient1@example.com,+2349000000001,Dental check-up,Dr Ada,2026-12-29,09:00,Booked,,
+PDC-DEMO-002,Sample Patient Two,patient2@example.com,+2349000000002,Tooth filling,Dr Tunde,2026-12-29,10:30,Confirmed,Yes,
+PDC-DEMO-003,Sample Patient Three,patient3@example.com,+2349000000003,Teeth cleaning,Dr Iyodo,2026-12-29,11:00,Cancelled,,
+PDC-DEMO-004,Sample Patient Four,patient4@example.com,+2349000000004,Dental check-up,Dr Ada,2026-12-27,14:00,Completed,,
+PDC-DEMO-005,Sample Patient Five,patient5@example.com,+2349000000005,Dental check-up,Dr Tunde,2026-12-27,15:00,Completed,,Yes
